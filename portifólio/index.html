@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marjorye Porto Picanço ♡ Portifólio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root { /*root é um termo usado da pseudoclasse. root significa raiz, utilizada para declarar variáveis globais na raiz do seu programa.*/
+            --creme: #fffafa;
+            --rosa: #ff0042;
+            --blush: #ff9999;
+            --blush-claro: #ffd6d6;
+            --blush-palido: #fff0f0;
+            --texto: #4a2a2a;
+            --texto-claro: #7a4a4a;
+            --card-fundo: rgba(255, 250, 250, 0.85);
+        }
+
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--creme);
+            color: var(--texto);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* barra de navegação */
+        #barranavegacao {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1.5rem 2rem;
+            background: var(--creme);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--blush-claro);
+            flex-wrap: wrap;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        #barranavegacao.visible {
+            opacity: 1;
+        }
+
+        #barranavegacao a {
+            text-decoration: none;
+            color: var(--texto);
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        #barranavegacao a:hover {
+            color: var(--rosa);
+        }
+
+        #barranavegacao a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--blush);
+            transition: width 0.3s ease;
+        }
+
+        #barranavegacao a:hover::after {
+            width: 100%;
+        }
+
+        .destaque {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--blush-palido) 0%, var(--creme) 100%);
+        }
+
+        .destaque::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('img/hellokitty.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .destaque-banner {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(90deg, var(--blush) 0%, var(--blush-claro) 100%);
+            border-radius: 20px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .destaque-conteudo {
+            text-align: center;
+            z-index: 1;
+            margin-top: 3rem;
+            position: relative;
+        }
+
+        .borda-perfil {
+            width: 180px;
+            height: 180px;
+            border: 4px solid var(--rosa);
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--blush-claro);
+            box-shadow: 0 10px 30px rgba(255, 0, 66, 0.2);
+        }
+
+        .perfil-lugar {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--creme), var(--blush-palido));
+            background-image: url('img/marjoeu.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .meunome {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--texto);
+            margin: 1rem 0;
+            font-weight: 700;
+        }
+
+        .frase-destaque {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--texto-claro);
+            margin: 1rem 0 2rem;
+        }
+
+        .icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .icon {
+            width: 60px;
+            height: 60px;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+            transition: transform 0.3s ease;
+        }
+
+        .icon:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .scroll-mouse {
+            position: absolute;
+            bottom: 30px;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /*Cursor estilizado e bonitinho*/
+        #custom-cursor{
+            width: 32px;
+            height: 32px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 99998;
+            background-image: url('img/iconbolo.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .estrelas-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 99997;
+            animation: estrelasFlutuantes 0.9s ease-out forwards;
+        }
+
+        @keyframes estrelasFlutuantes {
+           0% {opacity: 1; transform: translate(0,0) scale(1);}
+           100% {opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2);}
+        }
+
+
+        #sobre, #hobbies, #projeto, #futuros {
+            padding: 4rem 2rem;
+        }
+
+        #habilidades, .bg-palido {
+            background: var(--blush-palido);
+        }
+
+        #galeria {
+            background: var(--blush-palido);
+        }
+
+       
+        .titulo-sessao, .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--texto);
+            text-align: center;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .subtitulo-sessao, .section-subtitle {
+            text-align: center;
+            color: var(--texto-claro);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /*divisor de moranguinho bonitinho*/
+        .divisor {
+            display: block;
+            margin: 2rem auto;
+            height: 200px;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.1));
+        }
+
+        /*cards*/
+        .sobre-card {
+            background: var(--card-fundo);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--rosa);
+            max-width: 800px;
+            margin: 2rem auto;
+            box-shadow: 0 5px 20px rgba(255, 0, 66, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .sobre-card p {
+            margin: 1rem 0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .luztexto {
+            color: var(--rosa);
+            font-weight: 700;
+        }
+
+       
+        .habilidades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .habilidade-card {
+            background: var(--creme);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .habilidade-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 0, 66, 0.2);
+        }
+
+        .habilidade-nome {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--texto);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .habilidade-barra-bg {
+            width: 100%;
+            height: 12px;
+            background: var(--blush-claro);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .habilidade-barra-preenchido {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blush), var(--rosa));
+            border-radius: 10px;
+            transition: width 1s ease;
+            width: 0;
+        }
+
+        .habilidade-pct {
+            color: var(--texto-claro);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        
+        #hobbies section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        #hobbies .titulo-sessao {
+            grid-column: 1 / -1;
+        }
+
+        #hobbies .subtitulo-sessao {
+            grid-column: 1 / -1;
+        }
+
+        #hobbies .divisor {
+            grid-column: 1 / -1;
+        }
+
+        .hobies-card {
+            display: flex;
+            justify-content: center;
+        }
+
+        .hobby-card {
+            background: var(--creme);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            width: 100%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--blush);
+            box-shadow: 0 10px 30px rgba(255, 153, 153, 0.3);
+        }
+
+        .hobby-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .hobby-titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--texto);
+            margin: 1rem 0;
+            font-weight: 700;
+        }
+
+        .hobby-desc {
+            color: var(--texto-claro);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+       
+        .edu-curso-card {
+            background: var(--creme);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem auto;
+            max-width: 600px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--blush);
+            transition: all 0.3s ease;
+        }
+
+        .edu-curso-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .edu-curso-inst {
+            font-size: 1.1rem;
+            color: var(--texto-claro);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .edu-curso-course {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--texto);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .edu-curso-desc {
+            color: var(--texto-claro);
+            line-height: 1.8;
+        }
+
+        .projeto-card {
+            background: var(--card-fundo);
+            padding: 3rem;
+            border-radius: 15px;
+            max-width: 800px;
+            margin: 2rem auto;
+            box-shadow: 0 10px 30px rgba(255, 0, 66, 0.15);
+            border: 2px solid var(--blush-claro);
+        }
+
+        .project-badge {
+            display: inline-block;
+            background: var(--blush-claro);
+            color: var(--rosa);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .projeto-titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--texto);
+            margin: 1rem 0;
+            font-weight: 700;
+        }
+
+        .projeto-desc {
+            color: var(--texto-claro);
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+        }
+
+        .projeto-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--rosa), var(--blush));
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 0, 66, 0.3);
+        }
+
+        .projeto-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 0, 66, 0.5);
+        }
+
+        /*galeria de desenhos */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .galeria-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 300px;
+        }
+
+        .galeria-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(255, 0, 66, 0.2);
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .galeria-desc {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+            padding: 2rem 1rem 1rem;
+            font-size: 0.9rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .galeria-item:hover .galeria-desc {
+            transform: translateY(0);
+        }
+
+        
+        .projetos-futuros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .projeto-futuro-card {
+            background: var(--creme);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .projeto-futuro-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blush), var(--rosa));
+        }
+
+        .projeto-futuro-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 0, 66, 0.2);
+        }
+
+        .futuro-tag {
+            display: inline-block;
+            background: var(--blush-claro);
+            color: var(--rosa);
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .futuro-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .futuro-titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--texto);
+            margin: 0 0 1rem 0;
+            font-weight: 700;
+        }
+
+        .futuro-desc {
+            color: var(--texto-claro);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* botão do github! */
+        .github-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--rosa), var(--blush));
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 0, 66, 0.3);
+            cursor: pointer;
+        }
+
+        .github-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 0, 66, 0.5);
+        }
+
+      
+        footer {
+            background: linear-gradient(135deg, var(--blush-palido), var(--creme));
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 2px solid var(--blush-claro);
+            margin-top: 3rem;
+        }
+
+        .footer-nome {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--texto);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .footer-icon {
+            width: 40px;
+            height: 40px;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-icon:hover {
+            transform: scale(1.2) rotate(-15deg);
+        }
+
+        footer p {
+            color: var(--texto-claro);
+            margin: 0.5rem 0;
+        }
+
+        /*estilização mais bonitinha */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+            background: var(--creme);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--rosa);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10001;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            background: var(--texto);
+            transform: rotate(90deg);
+        }
+
+        #lightbox-img {
+            max-width: 100%;
+            max-height: 85vh;
+            display: block;
+        }
+
+        .lightbox-caption {
+            padding: 2rem;
+            text-align: center;
+            color: var(--texto);
+        }
+
+        .lightbox-caption strong {
+            font-size: 1.2rem;
+            color: var(--rosa);
+            font-weight: 700;
+        }
+
+        /*animações legais e bonitas*/
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /*tela responsiva*/
+        @media (max-width: 768px) {
+            .meunome {
+                font-size: 2.5rem;
+            }
+
+            .frase-destaque {
+                font-size: 1.2rem;
+            }
+
+            .titulo-sessao, .section-title {
+                font-size: 2rem;
+            }
+
+            #barranavegacao {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .habilidades-grid,
+            .galeria-grid,
+            .projetos-futuros-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+
+            .destaque {
+                min-height: auto;
+                padding: 3rem 1rem;
+            }
+
+            .projeto-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Aqui eu colouquei o cursor primeiro para ser a "primeira" coisa a carregar na tela.-->
+    <div id="custom-cursor">
+        
+    </div>
+
+    <!-- Barra de Navegação com os hrefs-->
+    <nav id="barranavegacao">
+        <a href="#sobre">Sobre Mim</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#hobbies">Hobbies</a>
+        <a href="#edu-cursocacao">edu-cursocação</a>
+        <a href="#projeto">Projetos</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#futuros">Projetos Futuros</a>
+    </nav>
+
+    <!-- Principal Destaques -->
+    <div class="destaque">
+        <div class="destaque-banner"></div>
+        <div class="destaque-conteudo">
+            <div class="borda-perfil">
+                <div class="perfil-lugar"></div>
+            </div>
+            <h1 class="meunome">Marjorye Porto Picanço</h1>
+            <p class="frase-destaque">♡ Desenvolvedora ♡ Artista ♡ Escritora de mundos com fantasia ♡</p>
+            <div class="icons">
+                <img class="icon" src="img/iconbalao.png" alt="balão">
+                <img class="icon" src="img/iconbolo.png" alt="bolo">
+                <img class="icon" src="img/iconflor.png" alt="flor">
+                <img class="icon" src="img/iconhellokitty.png" alt="hello kitty">
+                <img class="icon" src="img/iconlaco.png" alt="laço">
+                <img class="icon" src="img/iconcoelho.png" alt="coelho">
+            </div>
+        </div>
+        <div class="scroll-mouse">↓</div>
+    </div>
+
+    <!--Agora, a parte do sobre mim-->
+    <div id="sobre">
+        <section class="fade-in">
+            <h2 class="titulo-sessao">♡ Sobre Mim ♡</h2>
+            <p class="subtitulo-sessao"> Um pouco da minha essência</p>
+
+            <img class="divisor" src="img/divisormoranguinho.png" alt="divisor de moranguinhos">
+            <div class="sobre-card">
+                <p>Olá! Sou <span class="luztexto">Marjorye</span>, uma desenvolvedora apaixonada por criar sites bonitos com certas estéticas.</p>
+                <p>Minha relação com a tecnologia sempre foi acompanhada por outras paixões: o<span class="luztexto"> desenho digital</span>, onde crio personagens de histórias que vivo na minha cabeça; a <span class="luztexto">escrita</span>, onde esses personagens ganham histórias e mundos diversos com fantasia; e os <span class="luztexto">jogos</span>, que me inspiram a querer criar os meus próprios.</p>
+                <p>Acredito que a programação e a arte não são mundos separados - ambos criam coisas incríveis.</p>
+            </div>
+        </section>
+    </div>
+
+    <!--Minhas Habilidades-->
+    <div class="bg-palido" id="habilidades">
+        <section class="fade-in">
+            <h2 class="titulo-sessao">✦ Linguagens de Programação ✦</h2>
+            <p class="subtitulo-sessao">— Ferramentas que são minhas companheiras em meus projetos</p>
+
+            <img class="divisor" src="img/divisormoranguinho.png" alt="divisor de moranguinhos">
+
+            <div class="habilidades-grid">
+                <div class="habilidade-card">
+                    <div class="habilidade-nome">HTML</div>
+                    <div class="habilidade-barra-bg"><div class="habilidade-barra-preenchido" data-pct="90"></div></div>
+                    <div class="habilidade-pct">90%</div>
+                </div>
+
+                <div class="habilidade-card">
+                    <div class="habilidade-nome">Python</div>
+                    <div class="habilidade-barra-bg"><div class="habilidade-barra-preenchido" data-pct="80"></div></div>
+                    <div class="habilidade-pct">80%</div>
+                </div>
+
+                <div class="habilidade-card">
+                    <div class="habilidade-nome">Java</div>
+                    <div class="habilidade-barra-bg"><div class="habilidade-barra-preenchido" data-pct="70"></div></div>
+                    <div class="habilidade-pct">70%</div>
+                </div>
+                <div class="habilidade-card">
+                    <div class="habilidade-nome">C</div>
+                    <div class="habilidade-barra-bg"><div class="habilidade-barra-preenchido" data-pct="70"></div></div>
+                    <div class="habilidade-pct">70%</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!--Meus Hobbies-->
+    <div id="hobbies">
+        <section class="fade-in">
+            <h2 class="titulo-sessao">🌸 hobbies & favoritos 🌸</h2>
+            <p class="subtitulo-sessao">— as coisas que fazem meu coração feliz —</p>
+
+            <img class="divisor" src="img/divisormoranguinho.png" alt="divisor de moranguinhos">
+
+            <div class="hobies-card">
+                <div class="hobby-card">
+                    <div class="hobby-icon">💻</div>
+                    <div class="hobby-titulo">Programar</div>
+                    <div class="hobby-desc">Criar sites com estéticas fofas ou diferentes. Código também é uma forma de arte!✨</div>
+                </div>
+            </div>
+
+            <div class="hobies-card">
+                <div class="hobby-card">
+                    <div class="hobby-icon">🎨</div>
+                    <div class="hobby-titulo">Desenhar & Pintar</div>
+                    <div class="hobby-desc">Minha terapia favorita. Dar vida e cores a personagens e cenas que existem na minha imaginação ♡</div>
+                </div>
+            </div>
+
+            <div class="hobies-card">
+                <div class="hobby-card">
+                    <div class="hobby-icon">📖</div>
+                    <div class="hobby-titulo">Escrever Histórias</div>
+                    <div class="hobby-desc">Ficção fantasia — mundos inteiros com personagens que amei criar e histórias que precisam ser contadas ✦</div>
+                </div>
+            </div>
+
+            <div class="hobies-card">
+                <div class="hobby-card">
+                    <div class="hobby-icon">📹</div>
+                    <div class="hobby-titulo">ARGS</div>
+                    <div class="hobby-desc">Vídeos de Alternate Reality Games me fascinam e inspiram na criação de narrativas misteriosas 🕵️</div>
+                </div>
+            </div>
+
+            <div class="hobies-card">
+                <div class="hobby-card">
+                    <div class="hobby-icon">🎮</div>
+                    <div class="hobby-titulo">Jogos</div>
+                    <div class="hobby-desc">Jogar com amigos é uma das alegrias mais doidas. Também sonho em criar meus próprios jogos 🌟</div>
+                </div>
+            </div>
+
+            <div class="hobies-card">
+                <div class="hobby-card">
+                    <div class="hobby-icon">⚙️</div>
+                    <div class="hobby-titulo">Dev de Jogos</div>
+                    <div class="hobby-desc">RPG Maker MV é meu cantinho criativo favorito. Cada tile, cada script, cada história tem um pedacinho de mim ♡</div>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <!-- Faculdade, cursos, atividades e projetos aqui-->
+    <div class="bg-palido" id="Cursos, atividades & projetos">
+        <section class="fade-in">
+            <h2 class="titulo-sessao">📚 Cursos, atividades & projetos 📚</h2>
+            <p class="subtitulo-sessao">— aprendendo sempre, crescendo sempre —</p>
+
+            <img class="divisor" src="img/divisormoranguinho.png" alt="divisor de moranguinhos">
+
+            <div class="edu-curso-card">
+                <div class="edu-curso-inst">🎓 FATEC Cruzeiro - Prof° Waldomiro May</div>
+                <div class="edu-curso-course">Análise e Desenvolvimento de Sistemas</div>
+                <div class="edu-curso-desc">Curso superior de tecnologia onde aprendo a criar, analisar e desenvolver sistemas completos. É onde transformo curiosidade em conhecimento técnico sólido, com projetos reais e muito aprendizado prático. ♡</div>
+            </div>
+
+            <div class="edu-curso-card">
+                <div class="edu-curso-inst">🗣️ Speech</div>
+                <div class="edu-curso-course">Curso de Inglês</div>
+                <div class="edu-curso-desc">Aprendendo inglês para expandir horizontes — comunicar com pessoas de todo o mundo, acessar conteúdos incríveis e abrir portas no mercado de tecnologia global. ✨</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Projetos ACELERA-->
+    <div id="projeto">
+        <section class="fade-in">
+            <h2 class="section-title">✨ projeto destaque ✨</h2>
+            <p class="subtitulo-sessao">— criando tecnologia para a comunidade —</p>
+            <img class="divisor" src="img/divisormoranguinho.png" alt="divisor de moranguinhos">
+
+            <div class="projeto-card">
+                <div class="project-badge">Projeto Acadêmico · FATEC</div>
+                <div class="projeto-titulo">ACELERA</div>
+                <div class="projeto-desc">
+                    O <strong>ACELERA</strong> é um projeto desenvolvido para a faculdade com o objetivo de criar tecnologia que integra e ajuda a sociedade. ♡
+                    <br><br>
+                    Nosso grupo criou um <strong>aplicativo desktop para a ALAHC</strong> — Academia de Letras, Artes e História de Cruzeiro —, uma comunidade rica que reúne artistas, escritores, atores e pessoas ligadas à arte e cultura.
+                    <br><br>
+                    O aplicativo funciona como uma <strong>plataforma de cultura e comunidade</strong>: os membros podem compartilhar eventos da ALAHC, trocar ideias, colaborar uns com os outros e fortalecer essa rede tão especial. Um espaço limpo, organizado e cheio de calor humano — assim como a própria comunidade. 🌸
+                </div>
+                <a href="https://github.com/yurizamboli/ProjetoAcelera" target="_blank" class="projeto-btn">Ver Projeto</a>
+            </div>
+        </section>
+    </div>
+
+<!-- GALERIA DOS MEU DESENHOS :D-->
+    <div class="bg-palido" id="galeria"> 
+        <section class="fade-in">
+            <h2 class="section-title">🎨 galeria de desenhos 🎨</h2>
+            <p class="section-subtitle">— personagens e histórias que vivem no meu coração —</p>
+            <img class="divisor" src="img/divisormoranguinho.png" alt="divisor de moranguinhos">
+            
+            <div class="galeria-grid">
+                <div class="galeria-item" onclick="abrirModal('img/A Luz do Outro Mundo.jpg', 'A luz do outro mundo')">
+                    <img src="img/A Luz do Outro Mundo.jpg" alt="A luz do outro mundo">
+                    <div class="galeria-desc">A luz do outro mundo - Capa</div>
+                </div>
+
+                <div class="galeria-item" onclick="abrirModal('img/O calor do seu corpo em nosso abraço me faz me sentir viva.jpg', 'O calor do seu corpo em nosso abraço me faz me sentir viva')">
+                    <img src="img/O calor do seu corpo em nosso abraço me faz me sentir viva.jpg" alt="O calor do seu corpo em nosso abraço me faz me sentir viva">
+                    <div class="galeria-desc">abraço de Theron e Twyla</div>
+                </div>
+
+                <div class="galeria-item" onclick="abrirModal('img/Theron e seus amigos, preto e branco.jpg', 'Theron e seus amigos')">
+                    <img src="img/Theron e seus amigos, preto e branco.jpg" alt="Theron e seus amigos, preto e branco">
+                    <div class="galeria-desc">Theron e seus amigos pequenininhos</div>
+                </div>
+
+                <div class="galeria-item" onclick="abrirModal('img/Alastair e Vivi.jpg', 'Alastair e Vivi')">
+                    <img src="img/Alastair e Vivi.jpg" alt="Alastair e Vivi">
+                    <div class="galeria-desc">Alastair e Vivi</div>
+                </div>
+
+                <div class="galeria-item" onclick="abrirModal('img/Alastair e Vivi (com fundo).jpg', 'Alastair e Vivi com fundo')">
+                    <img src="img/Alastair e Vivi (com fundo).jpg" alt="Alastair e Vivi (com fundo)">
+                    <div class="galeria-desc">Alastair e Vivi (com fundo)</div>
+                </div>
+
+                <div class="galeria-item" onclick="abrirModal('img/Alastair & Vivi pequenos.jpg', 'Alastair & Vivi pequenos')">
+                    <img src="img/Alastair & Vivi pequenos.jpg" alt="Alastair & Vivi pequenos">
+                    <div class="galeria-desc">Alastair & Vivi pequenos</div>
+                </div>
+
+                <div class="galeria-item" onclick="abrirModal('img/Atticus, Maddy & Robin.jpg', 'Atticus, Maddy & Robin')">
+                    <img src="img/Atticus, Maddy & Robin.jpg" alt="Atticus, Maddy & Robin">
+                    <div class="galeria-desc">Atticus, Maddy & Robin</div>
+                </div>
+
+                <div class="galeria-item" onclick="abrirModal('img/Eder E Angelina.jpg', 'Eder e Angelina')">
+                    <img src="img/Eder E Angelina.jpg" alt="Eder e Angelina">
+                    <div class="galeria-desc">Eder e Angelina</div>
+                </div>
+
+                <div class="galeria-item" onclick="abrirModal('img/ModelSheet Eder e Angelina (roupa de sair).jpg', 'ModelSheet Eder e Angelina')">
+                    <img src="img/ModelSheet Eder e Angelina (roupa de sair).jpg" alt="ModelSheet Eder e Angelina">
+                    <div class="galeria-desc">ModelSheet Eder e Angelina</div>
+                </div>
+
+                <div class="galeria-item" onclick="abrirModal('img/mudança de estilo e exemplo(sem a caixinha).png', 'Mudança de estilo')">
+                    <img src="img/mudança de estilo e exemplo(sem a caixinha).png" alt="Mudança de estilo e exemplo">
+                    <div class="galeria-desc">Mudança de estilo</div>
+                </div>
+
+                <div class="galeria-item" onclick="abrirModal('img/sprite de exemplo.Eder e Angelina.png', 'Sprite Eder e Angelina')">
+                    <img src="img/sprite de exemplo.Eder e Angelina.png" alt="Sprite de exemplo Eder e Angelina">
+                    <div class="galeria-desc">Sprite Eder e Angelina</div>
+                </div>
+
+                <div class="galeria-item" onclick="abrirModal('img/Theron e Twyla.jpg', 'Theron e Twyla')">
+                    <img src="img/Theron e Twyla.jpg" alt="Theron e Twyla">
+                    <div class="galeria-desc">Theron e Twyla</div>
+                </div>
+
+                <div class="galeria-item" onclick="abrirModal('img/Assinatura na capa.jpg', 'Assinatura na capa')">
+                    <img src="img/Assinatura na capa.jpg" alt="Assinatura na capa">
+                    <div class="galeria-desc">Assinatura na capa</div>
+                </div>
+
+                <div class="galeria-item" onclick="abrirModal('img/A Duo.jpg', 'A Duo')">
+                    <img src="img/A Duo.jpg" alt="A Duo">
+                    <div class="galeria-desc">E + A</div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="https://github.com/Marjorye-Porto-Picanco" target="_blank" class="github-btn">
+                    🌸 Veja meu GitHub ♡ E acompanhe meus projetos futuros ♡
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Meus Projetos-->
+    <div id="futuros">
+        <section class="fade-in">
+            <h2 class="titulo-sessao">🌙 projetos futuros 🌙</h2>
+            <p class="subtitulo-sessao">— Projetos que estou construindo, um dia de cada vez —</p>
+            <img class="divisor" src="img/divisormoranguinho.png" alt="divisor de moranguinhos">
+            
+            <div class="projetos-futuros-grid">
+                <div class="projeto-futuro-card">
+                    <div class="futuro-tag">em progesso</div>
+                    <div class="futuro-icon">🎮</div>
+                    <div class="futuro-titulo">Jogo no RPG Maker MV</div>
+                    <div class="futuro-desc">Criar e publicar um jogo completo na Steam, usando RPG Maker MV — com a história, o mundo e os personagens que só existem na minha cabeça. ♡</div>
+                </div>
+
+                <div class="projeto-futuro-card">
+                    <div class="futuro-tag">revisando</div>
+                    <div class="futuro-icon">📚</div>
+                    <div class="futuro-titulo">Terminar & Publicar Livros</div>
+                    <div class="futuro-desc">Finalizar, revisar com carinho e publicar as histórias de ficção fantasia que passei anos criando. Cada personagem merece seu final. ✦</div>
+                </div>
+
+                <div class="projeto-futuro-card">
+                    <div class="futuro-tag">estudando</div>
+                    <div class="futuro-icon">🌙</div>
+                    <div class="futuro-titulo">Linguagens de Jogos</div>
+                    <div class="futuro-desc">Aprofundar em Lua e outras linguagens voltadas para desenvolvimento de games, expandindo o que consigo criar. 🌟</div>
+                </div>
+
+                <div class="projeto-futuro-card">
+                    <div class="futuro-tag">planejando</div>
+                    <div class="futuro-icon">🍄</div>
+                    <div class="futuro-titulo">Mods Fofinhos</div>
+                    <div class="futuro-desc">Criar mods cheios de personalidade para jogos que amo, como Don't Starve Together — adicionando um toque de fofura e magia. 🌸</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-nome">Marjorye Porto Picanço</div>
+        <div class="footer-icons">
+            <img class="footer-icon" src="img/iconhellokitty.png" alt="hello kitty">
+            <img class="footer-icon" src="img/iconlaco.png" alt="laco">
+            <img class="footer-icon" src="img/iconcoelho.png" alt="coelho">
+            <img class="footer-icon" src="img/iconbalao.png" alt="balao">
+        </div>
+
+        <p>Feito com muito amor, doces e códigos ♡</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.6;">© 2026 Marjorye Porto Picanço</p>
+    </footer>
+ 
+<!-- Lightbox-->
+
+ <div class="lightbox" id="lightbox" onclick="FecharModal(event)">
+  <div class="lightbox-content" id="lightbox-content">
+    <button class="lightbox-close" onclick="FecharModal()">✕</button>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-caption">
+      <strong id="lightbox-nome"></strong><br>
+      <span id="lightbox-desc"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const cursor = document.getElementById('custom-cursor');
+  const estrelas = ['✨', '🌟', '💫', '🌸', '✦', '✧', '🧚‍♀️', '★'];
+  let lastX = 0, lastY = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    if (Math.abs(dx) + Math.abs(dy) > 12) {
+      spawnStar(e.clientX, e.clientY);
+      lastX = e.clientX;
+      lastY = e.clientY;
+    }
+  });
+
+  function spawnStar(x, y) {
+    const star = document.createElement('div');
+    star.className = 'estrelas-particle';
+    star.textContent = estrelas[Math.floor(Math.random() * estrelas.length)];
+    star.style.left = x + 'px';
+    star.style.top = y + 'px';
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 20 + Math.random() * 40;
+    star.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    star.style.setProperty('--dy', Math.sin(angle) * dist - 20 + 'px');
+    document.body.appendChild(star);
+    setTimeout(() => star.remove(), 900);
+  }
+
+  // Navbar show
+  const navbar = document.getElementById('barranavegacao');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) navbar.classList.add('visible');
+    else navbar.classList.remove('visible');
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('nav a, #barranavegacao a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const id = a.getAttribute('href');
+      const target = document.querySelector(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Fade in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Skill bars animate
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.habilidade-barra-preenchido').forEach(bar => {
+          const pct = bar.getAttribute('data-pct');
+          bar.style.width = pct + '%';
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.habilidades-grid').forEach(el => skillObserver.observe(el));
+
+  
+  function abrirModal(src, desc) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox-desc').textContent = desc;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function FecharModal(e) {
+    if (!e || e.target === document.getElementById('lightbox') || e.target.classList.contains('lightbox-close')) {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') FecharModal();
+  });
+</script>
+
+</body>
+</html>
